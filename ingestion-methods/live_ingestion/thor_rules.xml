@@ -25,7 +25,7 @@
 
   <rule id="130000" level="0" noalert="1">
     <decoded_as>thor-json-v3</decoded_as>
-    <description>THOR v3 format log</description>
+    <description>THOR v3 format log</description> <!-- remove-->
     <options>no_full_log</options>
   </rule>
 
@@ -33,14 +33,14 @@
   <!-- V1 log version  (children of 100100) -->
   <!--=================================================================-->
 
-  <rule id="110001" level="12">
+  <rule id="110001" level="12"> <!-- 15-->
     <if_sid>110000</if_sid>
     <field name="level" type="pcre2">(?i)^Alert$</field>
     <description>THOR Alert – [$(module)] $(message)</description>
     <group>alert,</group>
   </rule>
 
-  <rule id="110002" level="8">
+  <rule id="110002" level="8"><!--12-->
     <if_sid>110000</if_sid>
     <field name="level" type="pcre2">(?i)^Warning$</field>
     <description>THOR Warning – [$(module)] $(message)</description>
