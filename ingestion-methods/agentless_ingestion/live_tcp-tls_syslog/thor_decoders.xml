@@ -1,17 +1,17 @@
 <!-- =======================================================================
      THOR JSON – parent + version-specific + default decoder
      Tested with Wazuh 4.12.0
-     Created: July 24, 2025
-     Last updated: July 29, 2025
+     Created: June 25, 2025
+     Last updated: September 25, 2025
      Maintainer: Ion Cicala ion.cicala@nextron-systems.com
 ========================================================================= -->
 
-<decoder name="thor-json">
+<decoder name="thor-syslog">
   <program_name>^THOR$</program_name>
 </decoder>
 
 <decoder name="thor-json-v1">
-  <parent>thor-json</parent>
+  <parent>thor-syslog</parent>
   <prematch type="pcre2">(?i)"log_version":"v1\.\d+\.\d+"</prematch>
   <plugin_decoder offset="after_parent">JSON_Decoder</plugin_decoder>
   <json_array_structure>array</json_array_structure>
@@ -20,7 +20,7 @@
 </decoder>
 
 <decoder name="thor-json-v2">
-  <parent>thor-json</parent>
+  <parent>thor-syslog</parent>
   <prematch type="pcre2">(?i)"log_version":"v2\.\d+\.\d+"</prematch>
   <plugin_decoder offset="after_parent">JSON_Decoder</plugin_decoder>
   <json_array_structure>array</json_array_structure>
@@ -29,7 +29,7 @@
 </decoder>
 
 <decoder name="thor-json-v3">
-  <parent>thor-json</parent>
+  <parent>thor-syslog</parent>
   <prematch type="pcre2">(?i)"log_version":"v3\.\d+\.\d+"</prematch>
   <plugin_decoder offset="after_parent">JSON_Decoder</plugin_decoder>
   <json_array_structure>array</json_array_structure>
@@ -38,7 +38,7 @@
 </decoder>
 
 <decoder name="thor-json-default">
-  <parent>thor-json</parent>
+  <parent>thor-syslog</parent>
   <prematch type="pcre2">(?i)"log_version":"v(\d+\.\d+\.\d+)"</prematch>
   <plugin_decoder offset="after_parent">JSON_Decoder</plugin_decoder>
   <json_array_structure>array</json_array_structure>

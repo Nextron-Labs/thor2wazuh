@@ -9,7 +9,7 @@
 <decoder name="thor-json-v1">
   <parent>json</parent>
   <prematch type="pcre2">(?i)"log_version":"v1\.\d+\.\d+"</prematch>
-  <plugin_decoder offset="after_prematch">JSON_Decoder</plugin_decoder>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
   <json_array_structure>array</json_array_structure>
   <json_null_field>discard</json_null_field>
   <use_own_name>true</use_own_name>
