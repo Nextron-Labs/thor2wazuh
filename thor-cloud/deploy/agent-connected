@@ -1,0 +1,18 @@
+#!/bin/sh
+# THOR Cloud collector - ExecCondition: run only while the local Wazuh agent is connected to the manager and
+# its event buffer is nearly empty. Exit 0: run; exit 1: skip the run.
+#   agent-connected [MAX]   at most MAX events may wait in the agent buffer (default 5000; drain passes 0)
+#  * While the manager is unreachable, logcollector keeps reading the spool into its queue and drops lines when
+#    the queue is full (verified on Wazuh 4.14.11), so no run adds lines then.
+#  * The collector writes at most 400 lines per second and the agent sends 500 events per second; a run does not
+#    start while the buffer still holds more than 5,000 events (for example from other agent modules).
+# wazuh-agentd rewrites its state file every few seconds; a file not updated for 60 seconds was left by an
+# agentd that stopped, so it is not trusted. Fail closed: without status='connected', a fresh state file and
+# one number in msg_buffer (empty when the agent's client buffer is disabled), the run is skipped.
+f=/var/ossec/var/run/wazuh-agentd.state
+grep -q "^status='connected'" "$f" 2>/dev/null || exit 1
+modified=$(stat -c %Y "$f" 2>/dev/null) || exit 1
+[ $(( $(date +%s) - modified )) -le 60 ] || exit 1
+buffered=$(sed -n "s/^msg_buffer='\([0-9]*\)'$/\1/p" "$f")
+case "$buffered" in ''|*[!0-9]*) exit 1 ;; esac    # no msg_buffer line, an empty value, or two lines
+[ "$buffered" -le "${1:-5000}" ]

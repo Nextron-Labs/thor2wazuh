@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1120" viewBox="0 0 760 1120" role="img" aria-labelledby="title desc">
+<title id="title">THOR Cloud to Wazuh: architecture</title>
+<desc id="desc">On the collector host, the THOR Cloud collector polls the THOR Cloud API for finished scans, normalizes every THOR event and writes it to a spool file. The Wazuh agent of that host sends the events to the Wazuh manager, whose decoder and rules raise alerts. Filebeat indexes them in the Wazuh indexer, which the Wazuh dashboard shows. Two alerting monitors watch the collector heartbeats and the completeness of every scan.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="1119" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="190" y="20" width="380" height="56" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="380" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">THOR Cloud API</text>
+<text x="380" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">finished scans of your endpoints · HTTPS · API key</text>
+<line x1="380" y1="76" x2="380" y2="119" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="392" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="start">polled by the collector</text>
+<rect x="60" y="158" width="640" height="172" rx="8" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="380" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">THOR Cloud collector</text>
+<text x="380" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">Python standard library · systemd timer: a new run one minute after the last one</text>
+<rect x="75" y="224" width="142" height="80" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-opacity="0.45"/>
+<text x="146" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Poll</text>
+<text x="146" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">finished scans</text>
+<rect x="231" y="224" width="142" height="80" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-opacity="0.45"/>
+<text x="302" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Normalize</text>
+<text x="302" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">one type per THOR field</text>
+<rect x="387" y="224" width="142" height="80" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-opacity="0.45"/>
+<text x="458" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Keep state</text>
+<text x="458" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">scan ledger</text>
+<rect x="543" y="224" width="142" height="80" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-opacity="0.45"/>
+<text x="614" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Keep raw line</text>
+<text x="614" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">in every alert</text>
+<line x1="380" y1="330" x2="380" y2="365" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="392" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="start">at most 400 lines per second</text>
+<rect x="150" y="366" width="460" height="74" rx="8" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="380" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Spool file</text>
+<text x="380" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">/var/lib/thor-cloud/spool/thor-cloud-YYYYMMDD.log</text>
+<text x="380" y="428" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">one JSON line per event, kept 8 days</text>
+<line x1="380" y1="440" x2="380" y2="475" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="150" y="476" width="460" height="56" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="380" y="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Wazuh agent 4.14</text>
+<text x="380" y="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">agent thor-cloud-relay · logcollector reads the spool</text>
+<rect x="30" y="120" width="700" height="432" rx="12" fill="none" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="46" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#57606a" text-anchor="start">Collector host (Linux VM)</text>
+<line x1="380" y1="552" x2="380" y2="599" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="392" y="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="start">TCP 1514 · encrypted</text>
+<rect x="60" y="638" width="640" height="118" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="380" y="662" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Wazuh manager 4.14</text>
+<rect x="90" y="678" width="280" height="62" rx="6" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="230" y="704" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Decoder thor-cloud</text>
+<text x="230" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">thor_cloud_decoders.xml</text>
+<rect x="390" y="678" width="280" height="62" rx="6" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="530" y="704" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Rules 115000–115099</text>
+<text x="530" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">thor_cloud_rules.xml</text>
+<line x1="380" y1="756" x2="380" y2="791" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="392" y="778" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="start">alerts.json</text>
+<rect x="150" y="792" width="460" height="48" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="380" y="821" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Filebeat</text>
+<rect x="30" y="600" width="700" height="260" rx="12" fill="none" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="46" y="622" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#57606a" text-anchor="start">Wazuh server</text>
+<line x1="260" y1="860" x2="260" y2="895" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="896" width="400" height="74" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="260" y="920" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Wazuh indexer</text>
+<text x="260" y="940" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">wazuh-alerts-4.x-*</text>
+<text x="260" y="958" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">Wazuh template + overlay wazuh-thor-cloud</text>
+<rect x="476" y="896" width="224" height="74" rx="8" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="588" y="920" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Alerting monitors</text>
+<text x="588" y="940" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">heartbeat missing</text>
+<text x="588" y="958" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="middle">scan completeness</text>
+<line x1="460" y1="933" x2="476" y2="933" stroke="#57606a" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="260" y1="970" x2="260" y2="1005" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="1006" width="400" height="48" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="260" y="1035" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Wazuh dashboard</text>
+<rect x="60" y="1084" width="18" height="14" rx="3" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.6"/>
+<text x="86" y="1096" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="start">added by this integration</text>
+<rect x="300" y="1084" width="18" height="14" rx="3" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="326" y="1096" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#57606a" text-anchor="start">standard Wazuh and THOR Cloud</text>
+</svg>

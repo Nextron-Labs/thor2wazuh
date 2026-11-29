@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the THOR Cloud -> Wazuh collector one minute after each run
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=1min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

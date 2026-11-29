@@ -1,0 +1,687 @@
+{
+ "index_patterns": [
+  "wazuh-alerts-4.x-*",
+  "wazuh-archives-4.x-*"
+ ],
+ "mappings": {
+  "properties": {
+   "data": {
+    "properties": {
+     "thor": {
+      "properties": {
+       "access": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "accessed": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "after": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "alerts": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "app": {
+        "properties": {
+         "created": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "size": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       },
+       "archive": {
+        "properties": {
+         "accessed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "changed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "created": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "modified": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "size": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       },
+       "bad_password_count": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "before": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "changed": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "chunk_end": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "chunk_offset": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "connection_count": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "cores": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "count": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "created": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "date": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "date_access": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "duration": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "element_duration": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "element_match_count": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "end_time": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "entries": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "errors": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "event_time": {
+        "ignore_malformed": true,
+        "type": "date_nanos"
+       },
+       "expires": {
+        "format": "yyyy/MM/dd",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "file": {
+        "properties": {
+         "accessed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "changed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "created": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "modified": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "size": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       },
+       "file_2": {
+        "properties": {
+         "accessed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "created": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "modified": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "size": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       },
+       "files": {
+        "properties": {
+         "accessed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "changed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "created": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "modified": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "size": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       },
+       "first_run": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "idle": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "image": {
+        "properties": {
+         "accessed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "changed": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "created": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "modified": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "size": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       },
+       "installed_on": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "ip": {
+        "ignore_malformed": true,
+        "type": "ip"
+       },
+       "last_hotfix": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "last_logon": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "last_run": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "listen_ports": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "log_accessed": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "log_created": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "log_modified": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "logon_count": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "modified": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "module_duration": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "next_run": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "notices": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "ntfs": {
+        "properties": {
+         "file_name": {
+          "properties": {
+           "accessed": {
+            "ignore_malformed": true,
+            "type": "date_nanos"
+           },
+           "changed": {
+            "ignore_malformed": true,
+            "type": "date_nanos"
+           },
+           "created": {
+            "ignore_malformed": true,
+            "type": "date_nanos"
+           },
+           "modified": {
+            "ignore_malformed": true,
+            "type": "date_nanos"
+           }
+          }
+         }
+        }
+       },
+       "open_count": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "parent_pid": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "password_age": {
+        "ignore_malformed": true,
+        "type": "float"
+       },
+       "pid": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "port": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "process": {
+        "properties": {
+         "connection_count": {
+          "ignore_malformed": true,
+          "type": "long"
+         },
+         "proc_created": {
+          "format": "strict_date_optional_time_nanos||epoch_millis",
+          "ignore_malformed": true,
+          "type": "date"
+         },
+         "proc_ppid": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       },
+       "reasons": {
+        "properties": {
+         "matched": {
+          "properties": {
+           "offset": {
+            "ignore_malformed": true,
+            "type": "long"
+           }
+          }
+         },
+         "score": {
+          "ignore_malformed": true,
+          "type": "long"
+         },
+         "signature": {
+          "properties": {
+           "rule_date": {
+            "format": "yyyy-MM-dd||yyyy/MM/dd",
+            "ignore_malformed": true,
+            "type": "date"
+           }
+          }
+         }
+        }
+       },
+       "remote_ip": {
+        "ignore_malformed": true,
+        "type": "ip"
+       },
+       "remote_port": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "scanned": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "scanned_elements": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "score": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "session_active": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "size": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "start": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "start_time": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "starts": {
+        "format": "yyyy/MM/dd",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "subelement_duration_1": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "subelement_duration_2": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "target_size": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "time": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "timestamp": {
+        "format": "strict_date_optional_time_nanos||epoch_millis",
+        "ignore_malformed": true,
+        "type": "date"
+       },
+       "timestamp_1": {
+        "ignore_malformed": true,
+        "type": "date_nanos"
+       },
+       "timestamp_2": {
+        "ignore_malformed": true,
+        "type": "date_nanos"
+       },
+       "timestamp_3": {
+        "ignore_malformed": true,
+        "type": "date_nanos"
+       },
+       "usn_change_time": {
+        "ignore_malformed": true,
+        "type": "date_nanos"
+       },
+       "warnings": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "worker": {
+        "ignore_malformed": true,
+        "type": "long"
+       }
+      }
+     },
+     "thor_cloud": {
+      "properties": {
+       "collector": {
+        "properties": {
+         "api_counts": {
+          "properties": {
+           "alerts": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "errors": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "infos": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "notices": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "warnings": {
+            "ignore_malformed": true,
+            "type": "long"
+           }
+          }
+         },
+         "counts": {
+          "properties": {
+           "alert": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "debug_dropped": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "emitted": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "error": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "info": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "invalid_lines": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "notice": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "other_level": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "oversized_source_lines": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "shape_moved": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "truncated": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "unsupported_version": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "warning": {
+            "ignore_malformed": true,
+            "type": "long"
+           }
+          }
+         },
+         "run": {
+          "properties": {
+           "duration_seconds": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "events": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "scans_done": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "scans_failed": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "scans_pending": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "scans_seen": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "scans_skipped": {
+            "ignore_malformed": true,
+            "type": "long"
+           },
+           "watermark": {
+            "format": "epoch_second",
+            "ignore_malformed": true,
+            "type": "date"
+           }
+          }
+         }
+        }
+       },
+       "event": {
+        "properties": {
+         "line": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       },
+       "original": {
+        "doc_values": false,
+        "index": false,
+        "type": "keyword"
+       },
+       "original_bytes": {
+        "ignore_malformed": true,
+        "type": "long"
+       },
+       "scan": {
+        "properties": {
+         "last_launcher_update": {
+          "format": "epoch_second",
+          "ignore_malformed": true,
+          "type": "date"
+         }
+        }
+       },
+       "truncated": {
+        "properties": {
+         "fields": {
+          "ignore_malformed": true,
+          "type": "long"
+         },
+         "original": {
+          "ignore_malformed": true,
+          "type": "long"
+         },
+         "strings": {
+          "ignore_malformed": true,
+          "type": "long"
+         },
+         "stub": {
+          "ignore_malformed": true,
+          "type": "long"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "order": 1
+}

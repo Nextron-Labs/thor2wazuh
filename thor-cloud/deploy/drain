@@ -1,0 +1,42 @@
+#!/bin/sh
+# THOR Cloud collector - drain before a planned restart of the Wazuh manager or of this host's Wazuh agent.
+# Run as root, without arguments:
+#  1. stop the timer and a running collection: systemd sends SIGTERM, the run commits its progress and writes
+#     its heartbeat (stopped: signal);
+#  2. after SETTLE seconds (logcollector checks its files every 2 seconds, wazuh-agentd rewrites its state
+#     file every 5 seconds), wait until the agent is connected with an empty buffer in two readings INTERVAL
+#     seconds apart, because the state file lags; give up after TIMEOUT seconds.
+# Exit 0: drained (restart now, then start the timer again); 1: not drained in time, the timer stays stopped;
+# 2: not run as root, an argument given, or systemctl failed.
+TIMEOUT=600
+SETTLE=10
+INTERVAL=6
+CHECK=/usr/local/libexec/thor-cloud/agent-connected
+
+if [ "$#" -ne 0 ]; then
+  echo "usage: drain (no arguments, run as root)" >&2
+  exit 2
+fi
+if [ "$(id -u)" != "0" ]; then
+  echo "drain must run as root" >&2
+  exit 2
+fi
+systemctl stop thor-cloud-collector.timer thor-cloud-collector.service || exit 2
+echo "collector stopped; waiting until the Wazuh agent is connected and has sent everything (at most ${TIMEOUT} s)"
+sleep "$SETTLE"
+end=$(( $(date +%s) + TIMEOUT ))
+empty=0
+while [ "$(date +%s)" -lt "$end" ]; do
+  if "$CHECK" 0; then
+    empty=$((empty + 1))
+    if [ "$empty" -ge 2 ]; then
+      echo "drained: restart the Wazuh manager or this host's agent now, then: systemctl start thor-cloud-collector.timer"
+      exit 0
+    fi
+  else
+    empty=0
+  fi
+  sleep "$INTERVAL"
+done
+echo "not drained within ${TIMEOUT} s (the agent is not connected, still has events to send, or its state file is not updated); the timer stays stopped" >&2
+exit 1

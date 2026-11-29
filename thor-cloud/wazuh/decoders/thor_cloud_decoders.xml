@@ -1,0 +1,23 @@
+<!-- =======================================================================
+     THOR Cloud -> Wazuh: decoders
+     Tested with Wazuh 4.14.11
+
+     The THOR Cloud collector writes one event per line, framed with a fixed syslog header:
+
+       <Mmm dd hh:mm:ss> thor-cloud thor-cloud: {"integration":"thor-cloud","thor":{...},"thor_cloud":{...}}
+
+     The parent decoder matches only the program name that the collector writes (never THOR
+     content), so THOR Cloud events never reach the built-in json decoder tree or the decoders of
+     other sources, and events of other sources never reach these decoders.
+========================================================================= -->
+
+<decoder name="thor-cloud">
+  <program_name>^thor-cloud$</program_name>
+</decoder>
+
+<decoder name="thor-cloud-json">
+  <parent>thor-cloud</parent>
+  <plugin_decoder offset="after_parent">JSON_Decoder</plugin_decoder>
+  <json_null_field>discard</json_null_field>
+  <json_array_structure>array</json_array_structure>
+</decoder>

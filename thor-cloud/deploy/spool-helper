@@ -1,0 +1,36 @@
+#!/bin/sh
+# THOR Cloud collector - spool helper. Runs as root before every collector run (ExecStartPre=+).
+#
+#  * keeps the spool directory root-owned (root:root 0755), so the unprivileged collector can append to
+#    the spool files but can never create, rename or replace entries (no symlink tricks against the
+#    root-run Wazuh logcollector);
+#  * pre-creates the spool files of today and the next DAYS_AHEAD days (UTC) as root:thor-cloud 0660.
+#    The Wazuh agent must register a file BEFORE anything is written to it: a file it discovers later is
+#    opened at its end and earlier lines are lost (verified on Wazuh 4.14.11);
+#  * deletes spool files older than RETENTION_DAYS days (the Wazuh agent has read them long before).
+set -eu
+SPOOL_DIR=/var/lib/thor-cloud/spool
+GROUP=thor-cloud
+DAYS_AHEAD=2
+RETENTION_DAYS=7
+umask 022
+
+install -d -m 0755 -o root -g root "$SPOOL_DIR"
+i=0
+while [ "$i" -le "$DAYS_AHEAD" ]; do
+  f="$SPOOL_DIR/thor-cloud-$(date -u -d "+$i days" +%Y%m%d).log"
+  if [ ! -e "$f" ] && [ ! -L "$f" ]; then
+    install -m 0660 -o root -g "$GROUP" /dev/null "$f"
+  fi
+  i=$((i + 1))
+done
+
+cutoff="$(date -u -d "-$RETENTION_DAYS days" +%Y%m%d)"
+for f in "$SPOOL_DIR"/thor-cloud-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].log; do
+  [ -f "$f" ] && [ ! -L "$f" ] || continue
+  d="${f##*/thor-cloud-}"
+  d="${d%.log}"
+  if [ "$d" -lt "$cutoff" ]; then
+    rm -f -- "$f"
+  fi
+done

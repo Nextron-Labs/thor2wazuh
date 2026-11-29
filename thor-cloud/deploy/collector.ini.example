@@ -1,0 +1,15 @@
+; THOR Cloud -> Wazuh collector configuration: /etc/thor-cloud/collector.ini (root:thor-cloud, 0640).
+; The THOR Cloud API key is not stored here: it is the systemd credential "thor_cloud_api_key" (see README).
+
+[thor_cloud]
+; THOR Cloud API endpoint.
+url = https://thor-cloud.nextron-services.com/api
+
+; Outbound HTTP proxy (http:// only); HTTPS to THOR Cloud is tunnelled through it with CONNECT and stays
+; encrypted end to end. User and password are optional and reach the proxy unencrypted (Basic
+; authentication); percent-encode special characters (for example @ as %40).
+; proxy = http://proxy.example.local:3128
+; proxy = http://user:password@proxy.example.local:3128
+
+; CA bundle that REPLACES the system CA store, for example the CA of a TLS-inspecting proxy.
+; ca_file = /etc/thor-cloud/proxy-ca.pem

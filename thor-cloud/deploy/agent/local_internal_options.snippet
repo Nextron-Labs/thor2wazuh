@@ -1,0 +1,10 @@
+# THOR Cloud collector host: append to the Wazuh agent's /var/ossec/etc/local_internal_options.conf
+# No remote configuration (agent.conf) from the manager on this host.
+agent.remote_conf=0
+# Lines read from one file per pass (verified with a 30,000-line burst: 0 drops). The agent sends 500 events
+# per second; the collector writes at most 400 lines per second.
+logcollector.max_lines=1000
+# While the manager is unreachable, logcollector keeps reading the spool into this queue and DROPS lines
+# when it is full (verified on Wazuh 4.14.11: queue 16384 -> 3,616 of 20,000 lines lost; queue 65536 ->
+# 50,000 of 50,000 delivered). Keep it above the 10,000 lines that one collector run writes at most.
+logcollector.queue_size=65536

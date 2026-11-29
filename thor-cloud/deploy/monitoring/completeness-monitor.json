@@ -1,0 +1,59 @@
+{
+  "type": "monitor",
+  "monitor_type": "bucket_level_monitor",
+  "name": "THOR Cloud scan completeness",
+  "enabled": true,
+  "schedule": {"period": {"interval": 30, "unit": "MINUTES"}},
+  "inputs": [{
+    "search": {
+      "indices": ["wazuh-alerts-4.x-*"],
+      "query": {
+        "size": 0,
+        "query": {"bool": {"filter": [
+          {"terms": {"rule.id": ["115001", "115002", "115003", "115004", "115005", "115006", "115007", "115012", "115013", "115014"]}},
+          {"range": {"timestamp": {"gte": "{{period_end}}||-72h", "lte": "{{period_end}}", "format": "epoch_millis"}}}
+        ]}},
+        "aggregations": {"scans": {
+          "composite": {"size": 1000, "sources": [{"scan_id": {"terms": {"field": "data.thor_cloud.scan.id"}}}]},
+          "aggregations": {
+            "events": {"filter": {"terms": {"rule.id": ["115001", "115002", "115003", "115004", "115005", "115006", "115007"]}}},
+            "recent_events": {"filter": {"bool": {"filter": [
+              {"terms": {"rule.id": ["115001", "115002", "115003", "115004", "115005", "115006", "115007"]}},
+              {"range": {"timestamp": {"gte": "{{period_end}}||-26h", "format": "epoch_millis"}}}
+            ]}}},
+            "summary": {
+              "filter": {"bool": {"filter": [
+                {"terms": {"rule.id": ["115012", "115013"]}},
+                {"range": {"timestamp": {"gte": "{{period_end}}||-48h", "lte": "{{period_end}}||-30m", "format": "epoch_millis"}}}
+              ]}},
+              "aggregations": {"emitted": {"max": {"field": "data.thor_cloud.collector.counts.emitted"}}}
+            },
+            "summary_or_skip": {"filter": {"terms": {"rule.id": ["115012", "115013", "115014"]}}}
+          }
+        }}
+      }
+    }
+  }],
+  "triggers": [
+    {"bucket_level_trigger": {
+      "name": "THOR Cloud scan with fewer events in the index than its scan summary",
+      "severity": "2",
+      "condition": {
+        "parent_bucket_path": "scans",
+        "buckets_path": {"events": "events>_count", "emitted": "summary>emitted"},
+        "script": {"source": "params.emitted > params.events", "lang": "painless"}
+      },
+      "actions": []
+    }},
+    {"bucket_level_trigger": {
+      "name": "THOR Cloud scan without scan summary 26 hours after its last event",
+      "severity": "3",
+      "condition": {
+        "parent_bucket_path": "scans",
+        "buckets_path": {"events": "events>_count", "recent": "recent_events>_count", "summaries": "summary_or_skip>_count"},
+        "script": {"source": "params.events > 0 && params.recent == 0 && params.summaries == 0", "lang": "painless"}
+      },
+      "actions": []
+    }}
+  ]
+}

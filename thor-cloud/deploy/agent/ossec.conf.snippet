@@ -1,0 +1,12 @@
+<!-- THOR Cloud collector host: append this block to the Wazuh agent's /var/ossec/etc/ossec.conf.
+     Also edit two existing blocks of that file (see README):
+       <client_buffer>   queue_size 50000, events_per_second 500
+       <active-response> disabled yes -->
+<ossec_config>
+  <!-- Spool files written by the THOR Cloud collector (one file per UTC day, pre-created) -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/lib/thor-cloud/spool/thor-cloud-*.log</location>
+    <only-future-events max-size="1GB">no</only-future-events>
+  </localfile>
+</ossec_config>

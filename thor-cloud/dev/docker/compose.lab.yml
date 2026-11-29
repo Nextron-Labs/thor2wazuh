@@ -1,0 +1,59 @@
+# THOR Cloud lab overlay for the official wazuh-docker single-node stack (WAZUH_VERSION in lab.sh).
+#
+# Usage (from thor-cloud/dev/docker):
+#   ./lab.sh up        # clone/certs handled by lab.sh, then starts the stack with this overlay
+#
+# Differences to the upstream single-node compose file:
+#   * every published port is bound to 127.0.0.1 only;
+#   * the indexer is published on 9201 and the dashboard on 8443 (9200/5601 may be used locally);
+#   * relative paths would resolve against the upstream compose dir, so lab.sh exports THOR_CLOUD_ROOT;
+#   * the THOR Cloud Wazuh content is mounted read-only so that the lab scripts can install it into
+#     /var/ossec/etc.
+services:
+  wazuh.manager:
+    ports: !override
+      - "127.0.0.1:1514:1514"
+      - "127.0.0.1:1515:1515"
+      - "127.0.0.1:55000:55000"
+    volumes:
+      - ${THOR_CLOUD_ROOT:?set by lab.sh}/wazuh:/opt/thor-cloud/wazuh:ro
+
+  wazuh.indexer:
+    ports: !override
+      - "127.0.0.1:9201:9200"
+
+  wazuh.dashboard:
+    ports: !override
+      - "127.0.0.1:8443:5601"
+
+  # THOR Cloud collector host (relay) for the lab: the OFFICIAL Wazuh agent image of the same version.
+  # The collector runs inside it as the unprivileged user thor-cloud (see lab.sh relay-setup).
+  thor-cloud-relay:
+    image: wazuh/wazuh-agent:${WAZUH_AGENT_TAG:?set by lab.sh}
+    hostname: thor-cloud-relay
+    restart: always
+    environment:
+      - WAZUH_MANAGER_SERVER=wazuh.manager
+      - WAZUH_AGENT_NAME=thor-cloud-relay
+      - WAZUH_AGENT_GROUP=default
+    volumes:
+      - ${THOR_CLOUD_ROOT:?set by lab.sh}/dev/docker/relay/ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
+      - ${THOR_CLOUD_ROOT:?set by lab.sh}/deploy/agent/local_internal_options.snippet:/wazuh-config-mount/etc/local_internal_options.conf:ro
+      - ${THOR_CLOUD_ROOT:?set by lab.sh}:/opt/thor-cloud-src:ro
+      - thor_cloud_spool:/var/lib/thor-cloud
+    depends_on:
+      - wazuh.manager
+
+  # Mock of the THOR Cloud API serving the THOR reports (lab only; reuses the agent image for python3).
+  thor-cloud-mock:
+    image: wazuh/wazuh-agent:${WAZUH_AGENT_TAG:?set by lab.sh}
+    hostname: thor-cloud-mock
+    entrypoint: ["python3", "/opt/thor-cloud-src/dev/mock_api/mock_thor_cloud.py"]
+    command: ["--reports", "/reports", "--key", "${LAB_THOR_CLOUD_KEY:-lab-only-api-key}", "--port", "8080", "--tie-size", "3",
+              "--salt", "${LAB_MOCK_SALT:-}"]
+    volumes:
+      - ${THOR_CLOUD_ROOT:?set by lab.sh}:/opt/thor-cloud-src:ro
+      - ${THOR_REPORTS_DIR:?set by lab.sh}:/reports:ro
+
+volumes:
+  thor_cloud_spool:

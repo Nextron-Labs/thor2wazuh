@@ -1,0 +1,25 @@
+{
+  "type": "monitor",
+  "monitor_type": "query_level_monitor",
+  "name": "THOR Cloud collector heartbeat missing",
+  "enabled": true,
+  "schedule": {"period": {"interval": 10, "unit": "MINUTES"}},
+  "inputs": [{
+    "search": {
+      "indices": ["wazuh-alerts-4.x-*"],
+      "query": {
+        "size": 0,
+        "query": {"bool": {"filter": [
+          {"terms": {"rule.id": ["115010", "115011", "115016"]}},
+          {"range": {"timestamp": {"gte": "{{period_end}}||-30m", "lte": "{{period_end}}", "format": "epoch_millis"}}}
+        ]}}
+      }
+    }
+  }],
+  "triggers": [{
+    "name": "No THOR Cloud collector heartbeat for 30 minutes",
+    "severity": "2",
+    "condition": {"script": {"source": "ctx.results[0].hits.total.value == 0", "lang": "painless"}},
+    "actions": []
+  }]
+}

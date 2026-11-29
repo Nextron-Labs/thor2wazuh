@@ -1,0 +1,14 @@
+#!/usr/bin/python3 -ISB
+"""Entry point of the THOR Cloud -> Wazuh collector.
+
+Runs in isolated mode (-I: no user site-packages, no PYTHON* variables, no script/current directory on
+sys.path; -S: no site module; -B: no bytecode files). The package is loaded only from the root-owned
+directory this script lives in.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from thor_cloud.cli import main  # noqa: E402
+
+sys.exit(main())

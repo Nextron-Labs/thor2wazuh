@@ -1,0 +1,146 @@
+<!-- ==============================================================================
+     THOR Cloud -> Wazuh: rules (IDs 115000-115099)
+     Tested with Wazuh 4.14.11
+
+     Events come from the THOR Cloud collector through the Wazuh agent of the collector host. The base
+     rule only accepts them from that agent and its spool files:
+         agent name : thor-cloud-relay   (in rules 115000 and 115090; another name: see the README)
+         spool file : /var/lib/thor-cloud/spool/thor-cloud-YYYYMMDD.log
+     Anything decoded as thor-cloud from another source fires rule 115090 (possible forgery).
+
+     THOR level -> rule level: Alert 12, Warning 8, Notice 4, Error 3, Info 3.
+     The raw THOR line is kept in data.thor_cloud.original, so full_log is not stored (no_full_log).
+     Limit level-based active responses with rules_group or rules_id.
+=============================================================================== -->
+<group name="thor_cloud,">
+
+  <!-- Base: every event of the collector host's spool files (no alert by itself) -->
+  <rule id="115000" level="0">
+    <decoded_as>thor-cloud</decoded_as>
+    <location type="pcre2">^\(thor-cloud-relay\) \S+->/var/lib/thor-cloud/spool/thor-cloud-\d{8}\.log$</location>
+    <description>THOR Cloud event</description>
+  </rule>
+
+  <!-- ======================= THOR events by THOR level ======================= -->
+  <rule id="115001" level="12">
+    <if_sid>115000</if_sid>
+    <field name="thor.level">^Alert$</field>
+    <description>THOR Cloud Alert on $(thor.hostname): [$(thor.module)] $(thor.message)</description>
+    <options>no_full_log</options>
+    <group>thor_alert,</group>
+  </rule>
+
+  <rule id="115002" level="8">
+    <if_sid>115000</if_sid>
+    <field name="thor.level">^Warning$</field>
+    <description>THOR Cloud Warning on $(thor.hostname): [$(thor.module)] $(thor.message)</description>
+    <options>no_full_log</options>
+    <group>thor_warning,</group>
+  </rule>
+
+  <rule id="115003" level="4">
+    <if_sid>115000</if_sid>
+    <field name="thor.level">^Notice$</field>
+    <description>THOR Cloud Notice on $(thor.hostname): [$(thor.module)] $(thor.message)</description>
+    <options>no_full_log</options>
+    <group>thor_notice,</group>
+  </rule>
+
+  <rule id="115004" level="3">
+    <if_sid>115000</if_sid>
+    <field name="thor.level">^Error$</field>
+    <description>THOR Cloud Error on $(thor.hostname): [$(thor.module)] $(thor.message)</description>
+    <options>no_full_log</options>
+    <group>thor_error,</group>
+  </rule>
+
+  <rule id="115005" level="3">
+    <if_sid>115000</if_sid>
+    <field name="thor.level">^Info$</field>
+    <description>THOR Cloud Info on $(thor.hostname): [$(thor.module)] $(thor.message)</description>
+    <options>no_full_log</options>
+    <group>thor_info,</group>
+  </rule>
+
+  <rule id="115006" level="5">
+    <if_sid>115000</if_sid>
+    <field name="thor.module">\.+</field>
+    <field name="thor.level" type="pcre2" negate="yes">^(Alert|Warning|Notice|Error|Info)$</field>
+    <description>THOR Cloud event with an unexpected THOR level on $(thor.hostname): [$(thor.module)] $(thor.message)</description>
+    <options>no_full_log</options>
+    <group>thor_unexpected_level,</group>
+  </rule>
+
+  <!-- A level that is not text: the collector's shape guard moved it to thor.level_json, and a negated
+       field (115006) does not match a field that is missing (verified on 4.14.11) -->
+  <rule id="115007" level="5">
+    <if_sid>115000</if_sid>
+    <field name="thor.level_json">\.+</field>
+    <description>THOR Cloud event with a THOR level that is not text on $(thor.hostname): [$(thor.module)] $(thor.message)</description>
+    <options>no_full_log</options>
+    <group>thor_unexpected_level,</group>
+  </rule>
+
+  <!-- ======================= Collector events ======================= -->
+  <rule id="115010" level="3">
+    <if_sid>115000</if_sid>
+    <field name="thor_cloud.collector.event">^heartbeat$</field>
+    <field name="thor_cloud.collector.status">^ok$</field>
+    <description>THOR Cloud collector run: $(thor_cloud.collector.run.scans_done) scans, $(thor_cloud.collector.run.events) events</description>
+    <options>no_full_log</options>
+    <group>thor_cloud_collector,</group>
+  </rule>
+
+  <rule id="115011" level="5">
+    <if_sid>115000</if_sid>
+    <field name="thor_cloud.collector.event">^heartbeat$</field>
+    <field name="thor_cloud.collector.status" type="pcre2" negate="yes">^(ok|error)$</field>
+    <description>THOR Cloud collector run degraded ($(thor_cloud.collector.reason)): $(thor_cloud.collector.message)</description>
+    <options>no_full_log</options>
+    <group>thor_cloud_collector,</group>
+  </rule>
+
+  <rule id="115012" level="3">
+    <if_sid>115000</if_sid>
+    <field name="thor_cloud.collector.event">^scan_summary$</field>
+    <field name="thor_cloud.collector.status">^ok$</field>
+    <description>THOR Cloud scan ingested: $(thor_cloud.scan.hostname), $(thor_cloud.collector.counts.emitted) events</description>
+    <options>no_full_log</options>
+    <group>thor_cloud_collector,</group>
+  </rule>
+
+  <rule id="115013" level="7">
+    <if_sid>115000</if_sid>
+    <field name="thor_cloud.collector.event">^scan_summary$</field>
+    <field name="thor_cloud.collector.status" negate="yes">^ok$</field>
+    <description>THOR Cloud scan of $(thor_cloud.scan.hostname) ingested incompletely: $(thor_cloud.collector.message)</description>
+    <options>no_full_log</options>
+    <group>thor_cloud_collector,</group>
+  </rule>
+
+  <rule id="115014" level="7">
+    <if_sid>115000</if_sid>
+    <field name="thor_cloud.collector.event">^scan_skipped$</field>
+    <description>THOR Cloud scan of $(thor_cloud.scan.hostname) not ingested ($(thor_cloud.collector.reason)): $(thor_cloud.collector.message)</description>
+    <options>no_full_log</options>
+    <group>thor_cloud_collector,</group>
+  </rule>
+
+  <rule id="115016" level="10">
+    <if_sid>115000</if_sid>
+    <field name="thor_cloud.collector.event">^heartbeat$</field>
+    <field name="thor_cloud.collector.status">^error$</field>
+    <description>THOR Cloud collector run failed ($(thor_cloud.collector.reason)): $(thor_cloud.collector.message)</description>
+    <options>no_full_log</options>
+    <group>thor_cloud_collector,</group>
+  </rule>
+
+  <!-- ======================= Integrity ======================= -->
+  <rule id="115090" level="10">
+    <decoded_as>thor-cloud</decoded_as>
+    <location type="pcre2" negate="yes">^\(thor-cloud-relay\) \S+->/var/lib/thor-cloud/spool/thor-cloud-\d{8}\.log$</location>
+    <description>THOR Cloud event received from an unexpected source (possible forgery)</description>
+    <group>thor_cloud_forged,</group>
+  </rule>
+
+</group>
